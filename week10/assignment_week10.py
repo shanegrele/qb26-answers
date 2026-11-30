@@ -82,7 +82,7 @@ for i in range(1, m + 1):
             TB[i, j] = 'U'
 
 #========================================#
-# Follow traceback to generate alignment (Step 1.4)#
+# Follow traceback to generate alignment (Step 1.4) #
 #========================================#
 
 # The aligned sequences are assumed to be strings named sequence1_aligment
@@ -157,7 +157,7 @@ percent_identity_seq2 = matches / len(sequence2) * 100
 alignment_score = F[m, n]
 
 #======================#
-# Print alignment info #
+# Print alignment info (Step 1.5) #
 #======================#
 
 # You need the number of gaps in each sequence, the sequence identity in
