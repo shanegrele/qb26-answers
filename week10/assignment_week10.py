@@ -51,6 +51,7 @@ for j in range(1, n + 1):
 # Initialize Traceback Matrix (Step 1.2) #
 #=============================#
 
+# I asked HOPGPT for help building the 'traceback matrix' here in 1.2, and how to use it when populating both matrices in step 1.3, and it said that it was not possible to use the [i, j] matrix to specify a diagonal move at this step, but that it is included in the traceback for loop when prioritizing sequence alignment.
 TB = np.full((m + 1, n + 1), '', dtype=object) #traces back 
 
 TB[0, 0] = 'done'
@@ -62,23 +63,23 @@ TB[1:, 0] = 'U' #if there's a gap in sequence 2, move up
 # Populate Matrices (step 1.3) #
 #===================#
 
-#loop through rows in sequence 1 and columns in sequences 2 in the F-matrix
+#loop through rows in sequence 1 and columns in sequence 2 in the F-matrix
 for i in range(1, m + 1): 
     for j in range(1, n + 1):
         match_score = F[i - 1, j - 1] + sigma[(sequence1[i - 1], sequence2[j - 1])]
         gap_in_seq1 = F[i, j - 1] + gap_penalty
         gap_in_seq2 = F[i - 1, j] + gap_penalty
 
-        best_score = max(match_score, gap_in_seq1, gap_in_seq2)
+        best_score = max(match_score, gap_in_seq1, gap_in_seq2) #maximize the score
 
-        if match_score == best_score:
+        if match_score == best_score: #in the event of a tie...
             F[i, j] = match_score
-            TB[i, j] = 'D' #diagonal move, when sequences are aligned
+            TB[i, j] = 'D' #diagonal move, sequence alignment is prioritized (see 1.2)
         elif gap_in_seq1 == best_score:
-            F[i, j] = gap_in_seq1
+            F[i, j] = gap_in_seq1 #prioritize making a gap in sequence 1
             TB[i, j] = 'L'
         else:
-            F[i, j] = gap_in_seq2
+            F[i, j] = gap_in_seq2 #lastly, resolve with a gap in sequence 2
             TB[i, j] = 'U'
 
 #========================================#
@@ -93,7 +94,7 @@ sequence2_alignment = ''
 
 i, j = m, n
 
-while TB[i, j] != 'done':
+while TB[i, j] != 'done': #go through the traceback matrix to generate alignments
     direction = TB[i, j]
 
     if direction == 'D':
