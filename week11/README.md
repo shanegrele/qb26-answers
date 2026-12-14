@@ -19,4 +19,4 @@
 - *output at the terminal:*
     - *for start_node*: ATGG
     - *for walk_graph*: ATGGCGTGCACGTATG
-- Maybe. Looking at the reads in clean_reads.txt, I probably could've made 'alignments', but this sequence initially seemed circular to me (although it would not be read as such based on this genome assembly script), so I wouldn't've known where to start. I may have arbitrarily chosen to start at either the first line or at an 'ATG' sequence (because it's the start codon). The 'overlapping' 'ATG', however, is only an overlap of 3, not enough for a k-mer and is ignored when this assembly is done computationally.
+- Maybe. Looking at the reads in clean_reads.txt, I probably could've made 'alignments', but this sequence initially seemed circular to me (although it would not be read as such based on this genome assembly script), so I wouldn't've known where to start. I may have arbitrarily chosen to start at either the first line or at an 'ATG' sequence (because it's the start codon). The 'overlapping' 'ATG', however, is only an overlap of 3, not enough for a k-mer, and is ignored when this assembly is done computationally.
