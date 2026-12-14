@@ -107,4 +107,4 @@ print(walk_graph(graph, start_node(graph))) #prints the recorded sequence 'walke
 
 #Part4: WHEN ASSEMBLY GETS HARD: 
 #4a: script can be run at the terminal with "python week11_assignment.py repeat_reads.txt 5". 
-#(see README and repeat_reads.png)
+#(see README and debruijn_4b.png)
