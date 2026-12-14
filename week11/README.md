@@ -23,14 +23,14 @@
 - Maybe. Looking at the reads in clean_reads.txt, I probably could've made 'alignments', but this sequence initially seemed circular to me (although it would not be read as such based on this genome assembly script), so I wouldn't've known where to start. I may have arbitrarily chosen to start at either the first line or at an 'ATG' sequence (because it's the start codon). The 'overlapping' 'ATG', however, is only an overlap of 3, not enough for a k-mer, and is ignored when this assembly is done computationally.
 
 ## Part4: When Assembly Gets Hard:
-### 4a: Run your code on this set of reads. When you visualize the De Bruijn graph for these reads (k=5), you should find that two nodes has two outgoing edges instead of one — this is the signature of a repeat in the genome that is longer than k-1.
+### 4a. Run your code on this set of reads. When you visualize the De Bruijn graph for these reads (k=5), you should find that two nodes has two outgoing edges instead of one — this is the signature of a repeat in the genome that is longer than k-1.
 - *at the command line: python week11_assigment.py repeat_reads.txt 5*
 - *output in the terminal:*
     - 
     - *see also: debruijn_4a.png*
 
-### 4b: (Written) Find a valid sequence that could be represented by this graph. Is it the only one? Why or why not?
+### 4b. (Written) Find a valid sequence that could be represented by this graph. Is it the only one? Why or why not?
 - 
 
-### 4c: (Written, 2-3 sentences) If you were an assembler developer, name one way you could reduce this ambiguity (e.g., something about read length, k-mer size, or paired-end information — one sentence of informed speculation is fine).
+### 4c. (Written, 2-3 sentences) If you were an assembler developer, name one way you could reduce this ambiguity (e.g., something about read length, k-mer size, or paired-end information — one sentence of informed speculation is fine).
 - 
