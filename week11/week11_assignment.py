@@ -24,8 +24,8 @@ for line in f:
     read=line.rstrip() #read in each line, stripping the newline character
     all_kmers.extend(get_kmers(read, k)) #create one long list of all possible kmers (I asked HOPGPT how to do this)
 f.close() #open/close the file
-# print(len(all_kmers)) #print the total number of kmers given by all_kmers
-# print(all_kmers) #return the long all_kmers list
+# print(len(all_kmers)) #print the total number of kmers given by all_kmers (as a check)
+# print(all_kmers) #return the long all_kmers list (as a check)
 
 #Part2: BUILDING THE DE BRUIJN GRAPH:
 #function to visualize DeBruijn graph (given by assignment):
@@ -82,3 +82,29 @@ def build_debruijn_graph(kmers):
 graph=build_debruijn_graph(all_kmers)
 print(graph) #this would show the k-mers dictionaries at the command line. I asked HOPGPT how I could 'print' the graph because I already called save_graph and wasn't sure how to interpret the wording in the assignment question, and it gave me this line, which prints the dictionary in word form instead of in visual form as a .png. 
 save_graph(graph, "debruijn_2b.png") #calls the given save_graph() function, with 'graph' defined as the DeBruijn graph of all_kmers from 1b. At the command line, I ran it with clean_reads.txt as sys.argv(1)/filename, to get the graph of all_kmers for the clean_reads file.
+
+#Part3. RECONSTRUCTING THE GENOME:
+#3a: function to find the start_node with no incoming edges
+def start_node(graph):
+    incoming_edges= []
+    for node in graph: 
+        for next_node in graph[node]:
+            incoming_edges.append(next_node)
+    for node in graph: #I initially did not have this second for loop, but I asked HOPGPT for help after the append step with returning a node that doesn't have incoming edges, and it mentioned that without two independent for loops, whether start_node will return a node as 'not having an incoming edge', depends on whether that node is first in the list. I tested it without, and it still gave the correct answer for clean_reads.txt.  
+        if node not in incoming_edges: #this if the if statement HOPGPT gave me.
+            return node
+print(start_node(graph)) #prints the starting node from 3a
+
+#3b: function to 'walk' from the starting node until a node with no overlap is found
+def walk_graph(graph, start_node):
+    sequence= start_node #start with the start_node, defined earlier in 3a
+    current_node = start_node #loop through, 'walking' between k-mers from the DeBruijn graph
+    while graph[current_node] != {}: #while the current node has an outgoing edge/is not the end node
+        current_node= list(graph[current_node]) [0] #starts at the start_node item in the graph dictionary (graph will loop it)
+        sequence += current_node[-1] #adds the last letter from current_node onto the sequence ('sequence' and 'current_node' are separate variables)
+    return sequence
+print(walk_graph(graph, start_node(graph))) #prints the recorded sequence 'walked' from the start_node to the 'end' (that lacks an outgoing edge). I initially got a KeyError when I tried to 'print' here with print(walk_graph(graph, start_node)), so I asked HOPGPT how to resolve this and what it was-- it gave me the start_node(graph)) fix, mentioning that start_node is a funciton, and start_node(graph)) would run the walk_graph function on start_node.
+
+#Part4: WHEN ASSEMBLY GETS HARD: 
+#4a: script can be run at the terminal with "python week11_assignment.py repeat_reads.txt 5". 
+#(see README and repeat_reads.png)

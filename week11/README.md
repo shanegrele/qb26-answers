@@ -15,3 +15,8 @@
 
 ## Part3: Reconstructing the Genome:
 ### 3b. Run your function and print the reconstructed sequence. Does it match a sequence you could have guessed by eye from the original reads?
+- *at the command line: python week11_assignment.py clean_reads.txt 5*
+- *output at the terminal:*
+    - *for start_node*: ATGG
+    - *for walk_graph*: ATGGCGTGCACGTATG
+- Maybe. Looking at the reads in clean_reads.txt, I probably could've made 'alignments', but this sequence initially seemed circular to me (although it would not be read as such based on this genome assembly script), so I wouldn't've known where to start. I may have arbitrarily chosen to start at either the first line or at an 'ATG' sequence (because it's the start codon). The 'overlapping' 'ATG', however, is only an overlap of 3, not enough for a k-mer and is ignored when this assembly is done computationally.
