@@ -7,7 +7,7 @@
 ## Part2: Building the De Bruijn Graph:
 ### 2b. Run your function on all_kmers from Part 1b and print the resulting graph.
 - *at the command line: python week11_assigment.py clean_reads.txt 5*
-- *output in the terminal:*
+- *output at the terminal:*
     - {'ATGG': {'TGGC': 1}, 'TGGC': {'GGCG': 1}, 'GGCG': {'GCGT': 2}, 'GCGT': {'CGTG': 1}, 'CGTG': {'GTGC': 2}, 'GTGC': {'TGCA': 1}, 'TGCA': {'GCAC': 2}, 'GCAC': {'CACG': 2}, 'CACG': {'ACGT': 3}, 'ACGT': {'CGTA': 3}, 'CGTA': {'GTAT': 2}, 'GTAT': {'TATG': 1}, 'TATG': {}}
     - *see also: clean_reads.png*
 
@@ -30,7 +30,10 @@
     - *see also: repeat_reads.png* 
 
 ### 4b. (Written) Find a valid sequence that could be represented by this graph. Is it the only one? Why or why not?
-- 
+- One possible sequence involves this loop: 
+    - *CAAT-AATT-ATTC-TTCG-TCGG-CGGA-GGAT-GATC-ATCT-TCTT-CTTT-TTTC-TTCG-TCGG-CGGA-GGAA-GAAT-AATT-ATTG-TTGG*
+    - *result:* CAATTCGGATCTTTCGGAATTGG
+- Because there are multiple complete 'loops' within the 'walk', it is possible to instead first walk the loop towards the far left of the DeBruijn graph (which contains the GAAT node), then repeat through that loop before reaching the top right loop (which contains the TTTC node). While this is also valid (and produces CAATTCGGAATTCGGATCTTTCGGAATTGG), it is less parsimonious and constructs more assumed repeats when creating one sequence from these reads that don't just produce one possible alignment. There is more than one valid sequence, but each 'walk' shares enough nodes (TTCGGA) that those nodes + the letters on the sides of those nodes is longer than the length of any one read, so the 'correct' 'exit' (either *CGGA->GGAT* or *CGGA->GGAA*) cannot be determined here.
 
 ### 4c. (Written, 2-3 sentences) If you were an assembler developer, name one way you could reduce this ambiguity (e.g., something about read length, k-mer size, or paired-end information — one sentence of informed speculation is fine).
 - 
