@@ -81,7 +81,7 @@ def build_debruijn_graph(kmers):
 #2b: run the function from 2a on all_kmers and print 
 graph=build_debruijn_graph(all_kmers)
 print(graph) #this would show the k-mers dictionaries at the command line. I asked HOPGPT how I could 'print' the graph because I already called save_graph and wasn't sure how to interpret the wording in the assignment question, and it gave me this line, which prints the dictionary in word form instead of in visual form as a .png. 
-save_graph(graph, "debruijn_2b.png") #calls the given save_graph() function, with 'graph' defined as the DeBruijn graph of all_kmers from 1b. At the command line, I ran it with clean_reads.txt as sys.argv(1)/filename, to get the graph of all_kmers for the clean_reads file.
+save_graph(graph, sys.argv[1].replace(".txt", ".png")) #calls the given save_graph() function, with 'graph' defined as the DeBruijn graph of all_kmers from 1b. At the command line, I ran it with clean_reads.txt as sys.argv(1)/filename, to get the graph of all_kmers for the specified file. Initially, I just had this named for 2b, the first time I ran the script, but realized that wouldn't work when I ran it again with repeat_reads for 4a, so I asked HOPGPT how to name the plots such that no overrides would occur, and this is the fix it came up with.
 
 #Part3. RECONSTRUCTING THE GENOME:
 #3a: function to find the start_node with no incoming edges
@@ -107,4 +107,4 @@ print(walk_graph(graph, start_node(graph))) #prints the recorded sequence 'walke
 
 #Part4: WHEN ASSEMBLY GETS HARD: 
 #4a: script can be run at the terminal with "python week11_assignment.py repeat_reads.txt 5". 
-#(see README and debruijn_4a.png)
+#(see README and repeat_reads.png)
